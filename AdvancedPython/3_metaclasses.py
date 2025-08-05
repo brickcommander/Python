@@ -21,7 +21,7 @@ def part2():
 # part2()
 
 def part3():
-    # creating object of class type (higher level class)
+    # creating object of class 'type' (higher level class)
     
     # statement 1
     class Test:

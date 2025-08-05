@@ -1,4 +1,4 @@
-# dunder methods or python data model methods are equivalend of operator overloading of c++
+# dunder methods or python data model methods are equivalent of operator overloading of c++
 
 # ----------------------------------------------------------
 def part5():
@@ -63,6 +63,7 @@ def part7():
 
     qu + 9
     qu + 7
+    print(qu)
     qu - 0
     print(qu)
 
