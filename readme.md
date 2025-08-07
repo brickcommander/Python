@@ -20,11 +20,61 @@
     connect_db(4, 7, 10, timeout=30, retries=3, host=7)
     ___________________________________________________
 
+#### 4. Access Modifiers in Python
+| Modifier  | Syntax   | Intended Access           | Enforced?                |
+| --------- | -------- | ------------------------- | ------------------------ |
+| Public    | `name`   | Everywhere                | No                       |
+| Protected | `_name`  | Class + Subclass          | No                       |
+| Private   | `__name` | Class only (name-mangled) | Partially (via mangling) |
+
+
+#### 5. enumerate() and zip()
+| Function    | Purpose                         | Returns                      |
+| ----------- | ------------------------------- | ---------------------------- |
+| `enumerate` | Adds index to items in iterable | `(index, item)`              |
+| `zip`       | Combines multiple iterables     | `(item1, item2, ...)` tuples |
+
+#### 6. scope of variables
+Python looks for variables in this order L -> E -> G -> B
+| Level | Meaning                                                     |
+| ----- | ----------------------------------------------------------- |
+| **L** | **Local** — inside the current function                     |
+| **E** | **Enclosing** — outer functions (if nested)                 |
+| **G** | **Global** — module-level scope                             |
+| **B** | **Built-in** — Python's built-in names (`len`, `sum`, etc.) |
+
+```
+To update global x (use global)
+x = 10
+def update():
+    global x
+    x = x + 1
+
+update()
+print(x)  # 11
+```
+```
+To modify the enclosing x (use nonlocal)
+def outer():
+    x = 5
+    def inner():
+        nonlocal x
+        x += 1
+        print("inner:", x)
+    inner()
+    print("outer:", x)
+
+outer()
+# inner: 6
+# outer: 6
+```
 
 
 
-
-### TODO:
+_______________________
+_______________________
+_______________________
+# TODO:
 Great! For a **detailed Python interview**, especially if it’s backend-focused or technical in nature, you should be confident in both **language fundamentals** and **intermediate-to-advanced concepts**. Here's a structured list of topics to prepare:
 
 ---
@@ -64,7 +114,7 @@ Great! For a **detailed Python interview**, especially if it’s backend-focused
 * Classes & objects
 * `__init__`, `__str__`, `__repr__`, `__eq__`, etc.
 * Inheritance & method overriding
-* Class variables vs instance variables
+* Class variables (object) vs instance variables (static)
 * `@classmethod`, `@staticmethod`, `@property`
 
 ---
